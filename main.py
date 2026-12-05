@@ -5,6 +5,7 @@ from collections import Counter
 from src.backtest import DEFAULT_COST, backtest, buy_and_hold
 from src.data import get_prices, to_returns
 from src.rules import all_positions, generate_rules
+from src.stats import summary
 
 N_RULES = 1000
 SEED = 42
@@ -30,6 +31,18 @@ def main():
           f"{strat_returns.index[-1].date()}), cost {DEFAULT_COST:.2%} per unit traded")
     print(f"Mean annual return: rules {strat_returns.mean().mean() * 252:.2%}, "
           f"buy-and-hold {bench.mean() * 252:.2%}")
+
+    # Stage 4: metrics for every rule
+    stats = summary(strat_returns)
+    stats.insert(0, "rule", [r.name for r in rules])
+    bench_stats = summary(bench).iloc[0]
+    best_id = stats["sharpe_daily"].idxmax()
+    best = stats.loc[best_id]
+    print(f"Annual Sharpe of all rules: mean {stats.sharpe_annual.mean():.3f}, "
+          f"std {stats.sharpe_annual.std():.3f}, max {stats.sharpe_annual.max():.3f}")
+    print(f"Best rule: {best['rule']}  Sharpe daily {best.sharpe_daily:.4f}, "
+          f"annual {best.sharpe_annual:.3f}, skew {best['skew']:.2f}, kurt {best['kurt']:.2f}")
+    print(f"Buy-and-hold: Sharpe daily {bench_stats.sharpe_daily:.4f}, annual {bench_stats.sharpe_annual:.3f}")
 
 
 if __name__ == "__main__":
