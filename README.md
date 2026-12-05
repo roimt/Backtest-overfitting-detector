@@ -191,6 +191,8 @@ inside the DSR). Every bug makes at least one test fail.
 
 ## How to run
 
+Tested with **Python 3.13** on macOS. (On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`.)
+
 ```bash
 # 1. Create the virtual environment and install packages
 python3 -m venv .venv
