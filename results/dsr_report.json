@@ -1,0 +1,15 @@
+{
+  "best_rule": "mean_reversion(window=30,threshold=2.47)",
+  "n_trials": 1000,
+  "T": 2261,
+  "sharpe_daily": 0.042670372147309774,
+  "sharpe_annual": 0.677371158314153,
+  "skew": 12.953255453858354,
+  "kurt": 289.3759582509147,
+  "sr0_daily": 0.04227941705401132,
+  "sr0_annual": 0.6711649386101824,
+  "psr_vs_zero": 0.9961726340009919,
+  "dsr": 0.5097471830422499,
+  "passes": false,
+  "buy_and_hold_sharpe_annual": 0.7776336109579294
+}

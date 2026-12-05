@@ -4,6 +4,7 @@ from collections import Counter
 
 from src.backtest import DEFAULT_COST, backtest, buy_and_hold
 from src.data import get_prices, to_returns
+from src.report import plot_sharpe_histogram, save_results
 from src.rules import all_positions, generate_rules
 from src.stats import dsr_report, summary
 
@@ -56,6 +57,14 @@ def main():
     for n in (10, 100, 1000):
         r = dsr_report(strat_returns[best_id], stats["sharpe_daily"], n_trials=n)
         print(f"  N={n:5d}: SR0 annual {r['sr0_annual']:.3f}, DSR {r['dsr']:.3f}")
+
+    # Stage 6: report
+    rep = {"best_rule": best["rule"], **rep, "buy_and_hold_sharpe_annual": float(bench_stats.sharpe_annual)}
+    out_dir = save_results(stats, rep)
+    png = plot_sharpe_histogram(stats["sharpe_annual"], best.sharpe_annual, rep["sr0_annual"],
+                                out_dir / "sharpe_hist.png", dsr=rep["dsr"],
+                                benchmark_sharpe=bench_stats.sharpe_annual)
+    print(f"\nSaved: {png}, {out_dir / 'rule_stats.csv'}, {out_dir / 'dsr_report.json'}")
 
 
 if __name__ == "__main__":
