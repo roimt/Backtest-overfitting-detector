@@ -60,7 +60,11 @@ def random_rule(rng):
     else:  # mean_reversion
         # If the price is far above its average, bet it comes back down.
         window = int(rng.integers(5, 100, endpoint=True))
-        threshold = round(float(rng.uniform(0.5, 2.5)), 2)
+        # With n prices, |z| can never be bigger than (n-1)/sqrt(n)
+        # (Samuelson's inequality). For n=5 that is only 1.79, so a threshold
+        # of 2.4 would never trigger. We keep the threshold below 90% of the max.
+        max_z = (window - 1) / np.sqrt(window)
+        threshold = round(float(rng.uniform(0.5, min(2.5, 0.9 * max_z))), 2)
         params = (("window", window), ("threshold", threshold))
 
     return Rule(kind, params)
